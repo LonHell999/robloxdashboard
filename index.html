@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Roblox Real Dashboard</title>
+<style>
+:root{--bg:#0d0a1e;--card:rgba(255,255,255,.09);--card2:rgba(255,255,255,.13);--line:rgba(255,255,255,.14);--text:#fff;--muted:rgba(255,255,255,.68);--pink:#ff4fd8;--purple:#8b5cf6;--danger:#ff5b74;--ok:#48f29a;--warn:#ffd166}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;font-family:Inter,system-ui,-apple-system,Segoe UI,Arial,sans-serif;color:var(--text);background:radial-gradient(circle at 10% 0%,#5b164c 0,#151028 35%,#0a0916 75%);padding:22px}main{width:min(1120px,100%);margin:auto}.hero{display:flex;justify-content:space-between;gap:18px;align-items:flex-start;margin-bottom:18px}.hero h1{margin:0 0 8px;font-size:clamp(30px,5vw,58px);letter-spacing:-.05em;line-height:.95}.hero p{margin:0;color:var(--muted);max-width:760px;line-height:1.55}.pill{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:10px 14px;color:var(--muted);white-space:nowrap}.grid{display:grid;grid-template-columns:1fr .9fr;gap:16px}.card{border:1px solid var(--line);background:linear-gradient(180deg,var(--card2),rgba(255,255,255,.055));border-radius:28px;padding:18px;box-shadow:0 28px 80px rgba(0,0,0,.28);backdrop-filter:blur(18px)}.search{display:flex;gap:10px}.field{width:100%;border:1px solid var(--line);background:rgba(0,0,0,.25);color:var(--text);border-radius:18px;padding:16px;font-size:16px;outline:none}.field:focus,.textarea:focus{border-color:rgba(255,79,216,.55)}.btn{border:1px solid var(--line);background:linear-gradient(135deg,var(--pink),var(--purple));color:#fff;border-radius:18px;padding:14px 18px;font-weight:900;cursor:pointer;box-shadow:0 12px 30px rgba(139,92,246,.25)}.btn.secondary{background:rgba(255,255,255,.11);box-shadow:none}.btn.danger{background:rgba(255,91,116,.15);border-color:rgba(255,91,116,.5);box-shadow:none}.btn:disabled{opacity:.55;cursor:not-allowed}.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}.err{display:none;margin-top:14px;border:1px solid rgba(255,91,116,.5);background:rgba(255,91,116,.14);padding:14px;border-radius:18px;color:#ffdce2}.warnbox{margin-top:14px;border:1px solid rgba(255,209,102,.35);background:rgba(255,209,102,.10);padding:14px;border-radius:18px;color:#ffe8a6;line-height:1.45}.profile{display:none;gap:14px;align-items:center}.avatar{width:76px;height:76px;border-radius:24px;background:rgba(255,255,255,.1);object-fit:cover;border:1px solid var(--line)}.name{font-size:24px;font-weight:950;letter-spacing:-.03em}.handle,.note,small{color:var(--muted)}.status{display:flex;align-items:center;gap:8px;margin-top:4px}.dot{width:12px;height:12px;border-radius:999px;background:var(--ok);box-shadow:0 0 18px var(--ok)}.dot.off{background:#777;box-shadow:none}.dot.warn{background:var(--warn);box-shadow:0 0 18px var(--warn)}.empty{border:1px dashed var(--line);border-radius:22px;padding:28px;text-align:center;color:var(--muted)}.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:16px}.mini{border:1px solid var(--line);background:rgba(255,255,255,.08);border-radius:22px;padding:14px;min-height:96px}.mini label{display:block;font-size:12px;color:var(--muted);margin-bottom:10px}.mini b{font-size:18px;word-break:break-word}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}.tab{border:1px solid var(--line);background:rgba(255,255,255,.08);color:#fff;border-radius:999px;padding:10px 14px;cursor:pointer;font-weight:800}.tab.active{background:rgba(255,79,216,.24);border-color:rgba(255,79,216,.45)}.panel{display:none}.panel.active{display:block}.list{display:grid;gap:10px}.item{border:1px solid var(--line);background:rgba(255,255,255,.075);border-radius:20px;padding:14px;display:flex;justify-content:space-between;gap:12px}.item small{display:block;margin-top:6px;line-height:1.35}.textarea{width:100%;min-height:110px;resize:vertical;border:1px solid var(--line);background:rgba(0,0,0,.23);color:#fff;border-radius:18px;padding:14px;font-family:inherit;outline:none}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.footer{color:var(--muted);text-align:center;margin:18px 0 0}.link{color:#fff;text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:8px 12px;display:inline-block;margin-top:10px;background:rgba(255,255,255,.08)}@media(max-width:850px){body{padding:14px}.hero{display:block}.pill{display:inline-block;margin-top:12px}.grid,.two{grid-template-columns:1fr}.cards{grid-template-columns:1fr 1fr}.search{display:grid}.card{border-radius:22px}.item{display:block}.right{text-align:left!important;margin-top:10px}}
+</style>
+</head>
+<body>
+<main>
+  <section class="hero">
+    <div>
+      <h1>Roblox Real Dashboard</h1>
+      <p>Checks public/official Roblox presence by username, saves real history in this browser, and clearly marks anything Roblox does not provide.</p>
+    </div>
+    <div class="pill">Vercel free version</div>
+  </section>
+
+  <section class="grid">
+    <div class="card">
+      <div class="search">
+        <input id="username" class="field" placeholder="Roblox username" autocomplete="off" />
+        <button id="checkBtn" class="btn">Check now</button>
+      </div>
+      <div class="row">
+        <button id="saveBtn" class="btn secondary">Save username</button>
+        <button id="autoBtn" class="btn secondary">Auto refresh: Off</button>
+        <button id="clearHistoryBtn" class="btn danger">Clear history</button>
+      </div>
+      <div id="err" class="err"></div>
+      <div class="warnbox"><b>Honest note:</b> Vercel free cannot run a forever background tracker. This version checks when the site is open/auto-refreshing and saves history in your browser. No fake lobby/player names.</div>
+    </div>
+
+    <div class="card">
+      <div id="empty" class="empty">Type a username and check.</div>
+      <div id="profile" class="profile">
+        <img id="avatar" class="avatar" alt="avatar" />
+        <div>
+          <div id="displayName" class="name">—</div>
+          <div id="handle" class="handle">—</div>
+          <div class="status"><span id="statusDot" class="dot off"></span><b id="statusText">—</b></div>
+          <a id="profileLink" class="link" target="_blank" rel="noreferrer">Open profile</a>
+          <a id="gameLink" class="link" target="_blank" rel="noreferrer" style="display:none">Open game</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cards">
+    <div class="mini"><label>Current game/place</label><b id="gameName">—</b></div>
+    <div class="mini"><label>Last location</label><b id="lastLocation">—</b></div>
+    <div class="mini"><label>Lobby / people with her</label><b id="lobby">Not available from Roblox</b></div>
+    <div class="mini"><label>Checked at</label><b id="checkedAt">—</b></div>
+    <div class="mini"><label>Game playing count</label><b id="playingCount">—</b></div>
+    <div class="mini"><label>Game visits</label><b id="visits">—</b></div>
+    <div class="mini"><label>In-game checks today</label><b id="inGame24">0</b></div>
+    <div class="mini"><label>Top game this week</label><b id="topGame">—</b></div>
+  </section>
+
+  <section class="card" style="margin-top:16px">
+    <div class="tabs">
+      <button class="tab active" data-tab="history">History</button>
+      <button class="tab" data-tab="sessions">Sessions</button>
+      <button class="tab" data-tab="notes">Notes</button>
+      <button class="tab" data-tab="memories">Memories</button>
+      <button class="tab" data-tab="settings">Settings</button>
+    </div>
+
+    <div id="history" class="panel active"><div id="historyList" class="list"><div class="empty">No history yet.</div></div></div>
+    <div id="sessions" class="panel"><p class="note">Sessions are estimated from checks made by this site. Roblox does not give full personal play history.</p><div id="sessionList" class="list"><div class="empty">No sessions yet.</div></div></div>
+    <div id="notes" class="panel"><textarea id="noteText" class="textarea" placeholder="Private note..."></textarea><div class="row"><button id="addNoteBtn" class="btn">Add note</button></div><div id="notesList" class="list" style="margin-top:12px"><div class="empty">No notes yet.</div></div></div>
+    <div id="memories" class="panel"><div class="two"><div><input id="memoryTitle" class="field" placeholder="Memory title" /><textarea id="memoryText" class="textarea" placeholder="Write something real you remember..."></textarea><input id="memoryImage" class="field" placeholder="Optional image URL" /><div class="row"><button id="addMemoryBtn" class="btn">Save memory</button></div></div><div id="memoryList" class="list"><div class="empty">No memories yet.</div></div></div></div>
+    <div id="settings" class="panel"><div class="two"><div><label class="note">Saved username</label><input id="setUsername" class="field" placeholder="Roblox username" /></div><div><label class="note">Auto refresh seconds (30–300)</label><input id="refreshSeconds" class="field" type="number" min="30" max="300" value="60" /></div></div><div class="row"><button id="saveSettingsBtn" class="btn">Save settings</button><button id="wipeAllBtn" class="btn danger">Wipe all local data</button></div><p class="note">Data is saved in this browser using localStorage. Clearing browser data will delete it.</p></div>
+  </section>
+  <p class="footer">Real data only. Lobby player list is not shown because Roblox does not provide it through official/public presence data.</p>
+</main>
+<script>
+const $=id=>document.getElementById(id);let autoTimer=null,lastData=null;
+const KEY='robloxDashboardVercel_v1';
+function emptyDb(){return{trackedUsername:'',history:[],sessions:[],notes:[],memories:[],settings:{autoRefreshSeconds:60}}}
+function loadDb(){try{return{...emptyDb(),...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch{return emptyDb()}}
+function saveDb(db){localStorage.setItem(KEY,JSON.stringify(db))}
+function html(s){return String(s??'').replace(/[&<>'"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[c]))}
+function dt(v){return v?new Date(v).toLocaleString():'—'}
+function safe(v, fallback='Not available from Roblox'){return (v===0||v)?String(v):fallback}
+function showErr(msg){$('err').textContent=msg||'';$('err').style.display=msg?'block':'none'}
+async function apiStatus(u){const r=await fetch('/api/status/'+encodeURIComponent(u));const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(d.error||'Request failed');return d}
+function sameGame(a,b){return a&&b&&a.presenceType===2&&b.presenceType===2&&String(a.placeId||'')===String(b.placeId||'')&&String(a.universeId||'')===String(b.universeId||'')}
+function recordStatus(db,s){db.trackedUsername=s.username;const last=db.history[0];const changed=!last||last.presenceType!==s.presenceType||String(last.placeId||'')!==String(s.placeId||'')||String(last.universeId||'')!==String(s.universeId||'')||String(last.gameName||'')!==String(s.gameName||'');if(changed){db.history.unshift(s)}else{last.checkedAt=s.checkedAt;last.sampleCount=(last.sampleCount||1)+1}db.history=db.history.slice(0,1000);const open=db.sessions[0];if(s.presenceType===2){if(open&&!open.endedAt&&sameGame(open,s)){open.lastSeenAt=s.checkedAt;open.statusSamples=(open.statusSamples||1)+1;open.gameName=s.gameName||open.gameName}else{if(open&&!open.endedAt)open.endedAt=s.checkedAt;db.sessions.unshift({id:String(Date.now()),gameName:s.gameName,lastLocation:s.lastLocation,placeId:s.placeId,universeId:s.universeId,startedAt:s.checkedAt,lastSeenAt:s.checkedAt,endedAt:null,statusSamples:1,truthNote:'Estimated from checks while this browser/site is open.'})}}else if(open&&!open.endedAt){open.endedAt=s.checkedAt}db.sessions=db.sessions.slice(0,500);saveDb(db)}
+function stats(db){const now=Date.now(),day=db.history.filter(h=>now-new Date(h.checkedAt).getTime()<=86400000),week=db.history.filter(h=>now-new Date(h.checkedAt).getTime()<=604800000);const games={};week.forEach(h=>{if(h.presenceType===2){const k=h.gameName||h.lastLocation||'Not available';games[k]=(games[k]||0)+1}});return{inGame24:day.filter(h=>h.presenceType===2).length,topGame:Object.entries(games).sort((a,b)=>b[1]-a[1])[0]?.[0]||'Not enough data'}}
+async function checkStatus(){const u=$('username').value.trim();if(!u)return showErr('Type the Roblox username first.');showErr('');$('checkBtn').disabled=true;$('checkBtn').textContent='Checking...';try{const s=await apiStatus(u);lastData=s;const db=loadDb();recordStatus(db,s);renderCurrent(s);renderAll()}catch(e){showErr(e.message)}finally{$('checkBtn').disabled=false;$('checkBtn').textContent='Check now'}}
+function renderCurrent(d){$('empty').style.display='none';$('profile').style.display='flex';$('avatar').src=d.avatarUrl||'';$('displayName').textContent=d.displayName||d.username;$('handle').textContent='@'+d.username;$('statusText').textContent=d.status;const dot=$('statusDot');dot.className='dot '+(d.presenceType===0?'off':d.presenceType===1||d.presenceType===3?'warn':'');$('gameName').textContent=safe(d.gameName);$('lastLocation').textContent=safe(d.lastLocation);$('lobby').textContent=d.lobbyPlayersLabel||'Not available from Roblox';$('checkedAt').textContent=dt(d.checkedAt);$('playingCount').textContent=d.playingCount??'Not available from Roblox';$('visits').textContent=d.visits??'Not available from Roblox';$('profileLink').href='https://www.roblox.com/users/'+d.userId+'/profile';$('gameLink').style.display=d.placeId?'inline-block':'none';$('gameLink').href=d.placeId?'https://www.roblox.com/games/'+d.placeId:'#'}
+function renderAll(){const db=loadDb();if(db.trackedUsername){$('username').value=$('username').value||db.trackedUsername;$('setUsername').value=db.trackedUsername}const st=stats(db);$('inGame24').textContent=st.inGame24;$('topGame').textContent=st.topGame;$('refreshSeconds').value=db.settings?.autoRefreshSeconds||60;renderHistory(db.history);renderSessions(db.sessions);renderNotes(db.notes);renderMemories(db.memories)}
+function renderHistory(list=[]){$('historyList').innerHTML=list.length?list.map(x=>`<div class="item"><div><b>${html(x.status)}</b> — ${html(x.gameName||x.lastLocation||'Not available')}</b><small>@${html(x.username)} • ${html(x.lobbyPlayersLabel||'Lobby not available')}</small></div><div class="right" style="text-align:right"><b>${dt(x.checkedAt)}</b><small>Place: ${html(x.placeId||'—')}</small></div></div>`).join(''):'<div class="empty">No history yet.</div>'}
+function renderSessions(list=[]){$('sessionList').innerHTML=list.length?list.map(s=>`<div class="item"><div><b>${html(s.gameName||s.lastLocation||'Not available')}</b><small>Started: ${dt(s.startedAt)}<br>Ended: ${s.endedAt?dt(s.endedAt):'still active / not ended yet'}<br>${html(s.truthNote)}</small></div><div class="right" style="text-align:right"><b>${html(s.statusSamples||1)} checks</b><small>Place: ${html(s.placeId||'—')}</small></div></div>`).join(''):'<div class="empty">No sessions yet.</div>'}
+function renderNotes(list=[]){$('notesList').innerHTML=list.length?list.map(n=>`<div class="item"><div>${html(n.text)}<small>${dt(n.createdAt)}</small></div></div>`).join(''):'<div class="empty">No notes yet.</div>'}
+function renderMemories(list=[]){$('memoryList').innerHTML=list.length?list.map(m=>`<div class="item" style="display:block"><b>${html(m.title||'Memory')}</b><small>${dt(m.createdAt)}</small><p style="color:rgba(255,255,255,.72);margin:8px 0 0">${html(m.text||'')}</p>${m.imageUrl?`<img src="${html(m.imageUrl)}" style="width:100%;border-radius:16px;margin-top:10px" alt="memory">`:''}</div>`).join(''):'<div class="empty">No memories yet.</div>'}
+$('checkBtn').onclick=checkStatus;$('username').addEventListener('keydown',e=>{if(e.key==='Enter')checkStatus()});$('saveBtn').onclick=()=>{const db=loadDb();db.trackedUsername=$('username').value.trim();saveDb(db);renderAll();$('saveBtn').textContent='Saved';setTimeout(()=>$('saveBtn').textContent='Save username',1200)};$('autoBtn').onclick=()=>{if(autoTimer){clearInterval(autoTimer);autoTimer=null;$('autoBtn').textContent='Auto refresh: Off';return}const sec=Math.max(30,Number($('refreshSeconds').value||60));autoTimer=setInterval(checkStatus,sec*1000);$('autoBtn').textContent='Auto refresh: '+sec+'s';checkStatus()};$('clearHistoryBtn').onclick=()=>{if(confirm('Clear history and sessions?')){const db=loadDb();db.history=[];db.sessions=[];saveDb(db);renderAll()}};$('addNoteBtn').onclick=()=>{const text=$('noteText').value.trim();if(!text)return showErr('Write a note first.');const db=loadDb();db.notes.unshift({id:String(Date.now()),text,createdAt:new Date().toISOString()});db.notes=db.notes.slice(0,300);saveDb(db);$('noteText').value='';renderAll()};$('addMemoryBtn').onclick=()=>{const title=$('memoryTitle').value.trim(),text=$('memoryText').value.trim(),imageUrl=$('memoryImage').value.trim();if(!title&&!text&&!imageUrl)return showErr('Add something first.');const db=loadDb();db.memories.unshift({id:String(Date.now()),title,text,imageUrl,createdAt:new Date().toISOString()});db.memories=db.memories.slice(0,300);saveDb(db);$('memoryTitle').value='';$('memoryText').value='';$('memoryImage').value='';renderAll()};$('saveSettingsBtn').onclick=()=>{const db=loadDb();db.trackedUsername=$('setUsername').value.trim();db.settings={autoRefreshSeconds:Math.max(30,Math.min(300,Number($('refreshSeconds').value||60)))};saveDb(db);renderAll()};$('wipeAllBtn').onclick=()=>{if(confirm('Delete all saved local data?')){localStorage.removeItem(KEY);location.reload()}};document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));document.querySelectorAll('.panel').forEach(x=>x.classList.remove('active'));t.classList.add('active');$(t.dataset.tab).classList.add('active')});renderAll();
+</script>
+</body>
+</html>

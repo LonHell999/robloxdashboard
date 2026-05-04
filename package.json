@@ -1,0 +1,12 @@
+{
+  "name": "roblox-vercel-real-dashboard",
+  "version": "4.0.0-vercel",
+  "private": true,
+  "description": "Vercel-compatible Roblox public presence dashboard. Real data only.",
+  "scripts": {
+    "dev": "vercel dev"
+  },
+  "engines": {
+    "node": "22.x"
+  }
+}
